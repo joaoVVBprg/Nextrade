@@ -71,7 +71,6 @@ h2 {
   overflow-wrap: break-word;
 }
 
-/* Botões do corpo da página com Roboto garantida */
 .button {
   display: inline-block;
   text-decoration: none;
@@ -107,7 +106,7 @@ h2 {
   height: auto;
 }
 
-/* ===== SEÇÃO 1 (HERO & CÓDIGO DO CABEÇALHO) ===== */
+/* ===== SEÇÃO 1 */
 #secao-1 {
   background-color: var(--backcolor);
 }
@@ -139,7 +138,6 @@ header {
   justify-content: flex-end;
 }
 
-/* Links centrais limpos */
 .button-header {
   display: inline-block;
   text-decoration: none;
@@ -275,7 +273,7 @@ header {
   }
 }
 
-/* ===== SEÇÃO 2 (CAIXAS COM GLOW SUAVIZADO) ===== */
+/* ===== SEÇÃO 2 ===== */
 #secao-2 {
   background-color: var(--backcolor);
 }
@@ -463,7 +461,7 @@ header {
   color: white;
 }
 
-/* ===== FOOTER REESTRUTURADO ===== */
+/* ===== FOOTER ===== */
 .footer-site {
   width: 100%;
   background-color: var(--escuro);
