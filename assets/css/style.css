@@ -295,6 +295,7 @@ header {
 }
 
 .caixas {
+  padding: 1rem;
   width: 21%;
   height: auto;
   min-height: 50vh;
@@ -612,6 +613,10 @@ header {
     transform: translateY(-7px) rotate(-45deg);
   }
 
+  .graficos {
+    padding-top: 2rem;
+  }
+
   .menu-divisor {
     margin-left: 0;
     padding-top: 1.5rem;
@@ -629,7 +634,7 @@ header {
     min-height: 60vh;
   }
 
-  .alinhamento-particao {
+  .alinhamento-particao-2 {
     height: auto;
   }
 }
@@ -669,9 +674,25 @@ header {
   }
 }
 
+@media (max-width: 940px) {
+  #secao-3 {
+    gap: 2rem;
+  }
+}
+
 @media (max-width: 768px) {
   header {
     padding: 0 1.5rem;
+  }
+
+  .seta {
+    padding-bottom: 5rem;
+  }
+  .particao:nth-child(2) {
+    min-width: 100%;
+    min-height: 40vh;
+    justify-content: center;
+    align-items: center;
   }
 
   #secao-1 .container-row {
