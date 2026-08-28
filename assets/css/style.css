@@ -20,6 +20,7 @@
 body {
   width: 100%;
   overflow-x: hidden;
+  background-color: var(--principal);
 }
 
 /* ===== Utilitários de Layout ===== */
@@ -109,6 +110,7 @@ h2 {
 /* ===== SEÇÃO 1 */
 #secao-1 {
   background-color: var(--backcolor);
+  height: auto;
 }
 
 header {
@@ -212,9 +214,10 @@ header {
 
 .particao {
   width: 45%;
-  height: 90vh;
+  height: auto;
   justify-content: start;
-  align-items: center;
+  align-items: start;
+  padding-top: 2rem;
 }
 
 .particao:nth-child(2) {
@@ -239,14 +242,15 @@ header {
 
 .alinhamento-particao {
   width: 70%;
-  height: 80vh;
+  height: auto;
   gap: 2rem;
   padding-left: 6rem;
+  padding-top: 2rem;
 }
 
 .alinhamento-particao-2 {
   width: 100%;
-  height: 90vh;
+  height: auto;
   padding-right: 6rem;
   padding-bottom: 6rem;
   justify-content: flex-end;
@@ -263,6 +267,10 @@ header {
   animation: float 5s ease-in-out infinite;
 }
 
+.graficos {
+  padding-top: 2rem;
+}
+
 @keyframes float {
   0%,
   100% {
@@ -271,6 +279,27 @@ header {
   50% {
     transform: translateY(-14px);
   }
+}
+
+#barra-confianca {
+  justify-content: space-around;
+  padding: 5rem 0 5rem 0;
+}
+
+.item-confianca {
+  display: inline-block;
+}
+
+.atencao {
+  font-size: 32pt;
+  color: var(--escuro);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+}
+
+.sub {
+  font-size: 12pt;
+  text-align: center;
 }
 
 /* ===== SEÇÃO 2 ===== */
@@ -292,9 +321,23 @@ header {
 .alinhamento-2 {
   justify-content: space-around;
   align-items: center;
+  position: relative;
+  margin-top: 1rem;
+}
+
+.alinhamento-2::before {
+  content: "";
+  position: absolute;
+  inset: -1rem -1rem 1rem -1rem;
+  background-image: radial-gradient(rgba(19, 8, 46, 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+  border-radius: 1.4rem;
+  z-index: 0;
 }
 
 .caixas {
+  position: relative;
+  z-index: 1;
   padding: 1rem;
   width: 21%;
   height: auto;
@@ -315,6 +358,36 @@ header {
   transform: translateY(-8px);
   box-shadow: 0px 12px 30px rgba(255, 0, 140, 0.45);
   border-color: rgba(242, 0, 255, 0.7);
+}
+
+.caixas:nth-child(2) {
+  transform: translateY(-1rem);
+  box-shadow: 0px 14px 30px rgba(255, 0, 140, 0.35);
+}
+
+.caixas:nth-child(2):hover {
+  transform: translateY(-1.75rem);
+}
+
+.card-num {
+  position: absolute;
+  top: 1.3rem;
+  right: 1.5rem;
+  font-family: "Roboto", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.stat-pill {
+  display: inline-block;
+  background: rgba(255, 0, 140, 0.15);
+  color: #ff5cb8;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.25rem 0.7rem;
+  border-radius: 1rem;
+  font-family: "Plus Jakarta Sans", sans-serif;
 }
 
 .caixas img {
@@ -345,7 +418,6 @@ header {
 
 .caixas > .alinhamento > a:hover {
   color: #ff5cb8;
-  text-decoration: underline;
 }
 
 .caixas > .alinhamento > .alinhamento-p {
@@ -363,11 +435,13 @@ header {
   background-color: var(--backcolor);
   justify-content: center;
   align-items: center;
+  height: auto;
+  min-height: 100vh;
+  padding: 4rem 0;
 }
 
 .metade-metade {
   width: 57.5%;
-  height: 100vh;
 }
 
 .metade-metade:nth-child(1) {
@@ -386,9 +460,185 @@ header {
 }
 
 .reparticao {
+  width: 65%;
+  min-height: 3.7rem;
+  align-items: center;
+  padding: 1rem 1.5rem;
   display: flex;
   flex-direction: row;
-  gap: 0.5rem;
+  gap: 0.75rem;
+  background-color: var(--escuro);
+  border-radius: 2rem;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.reparticao:hover {
+  transform: translateY(-8px);
+  box-shadow: 0px 12px 30px rgba(255, 0, 140, 0.45);
+  border-color: rgba(242, 0, 255, 0.7);
+}
+
+.linha-separacao {
+  height: 3vh;
+  width: 0.2%;
+  background-color: white;
+}
+
+#secao-3 .texto-gen {
+  color: white;
+}
+
+.alinhamento-reparticoes {
+  width: 100%;
+  gap: 2rem;
+}
+
+/* ===== SEÇÃO PREÇOS ===== */
+#secao-precos {
+  background-color: var(--backcolor);
+  height: auto;
+  padding: 6rem 0;
+}
+
+/* faltava este espelho da regra que a seção 2 já tem — sem ele o
+   bloco de título ficava colado na borda esquerda */
+#secao-precos > .alinhamento {
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.alinhamento-precos {
+  justify-content: center;
+  align-items: stretch;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.plano {
+  position: relative;
+  width: 22%;
+  background-color: white;
+  border-radius: 2rem;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  gap: 1rem;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.plano:hover {
+  transform: translateY(-8px);
+  box-shadow: 0px 12px 30px rgba(255, 0, 140, 0.2);
+}
+
+.plano-destaque {
+  background: linear-gradient(160deg, var(--escuro), #1f0f3d);
+  color: white;
+  transform: scale(1.05);
+}
+
+.plano-destaque:hover {
+  transform: scale(1.05) translateY(-8px);
+}
+
+.plano-selo {
+  position: absolute;
+  top: -0.9rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  padding: 0.35rem 1rem;
+  border-radius: 1rem;
+  white-space: nowrap;
+}
+
+.plano-nome {
+  font-family: "Roboto", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+.plano-preco {
+  font-family: "Roboto", sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.plano-preco span {
+  font-size: 0.9rem;
+  font-weight: 400;
+  opacity: 0.6;
+}
+
+.plano-lista {
+  list-style: none;
+  text-align: left;
+  font-size: 0.85rem;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: var(--texto-apoio);
+}
+
+.plano-destaque .plano-lista {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.plano-lista li {
+  padding: 0.35rem 0;
+}
+
+.plano-btn {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+/* ===== Depoimento (seção 4) ===== */
+#comentario {
+  width: 50%;
+  padding: 3rem;
+  border-radius: 2rem;
+  background-color: white;
+  align-items: center;
+  gap: 2rem;
+  margin: 3rem 0 3rem;
+}
+
+/* .texto-gen (nome/cargo) fica dentro de .alinhamento, então precisa
+   de descendant selector — ">" (filho direto) não alcançava mais
+   depois que o texto foi movido pra dentro do wrapper .alinhamento */
+#comentario .texto-gen {
+  color: var(--texto-apoio);
+  font-weight: 600;
+}
+
+#comentario > .alinhamento {
+  gap: 1rem;
+}
+
+#foto-perfil {
+  width: 75px;
+  height: 75px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* ===== SEÇÃO 4 ===== */
@@ -398,6 +648,8 @@ header {
   align-items: center;
   position: relative;
   overflow: hidden;
+  height: auto;
+  gap: 4rem;
 }
 
 #secao-4 > .alinhamento {
@@ -427,7 +679,7 @@ header {
   color: white;
 }
 
-#secao-4 .texto-de-apoio {
+#secao-4 > .alinhamento > .alinhamento > .texto-de-apoio {
   font-size: 1.22rem;
   color: white;
 }
@@ -457,9 +709,41 @@ header {
   }
 }
 
-#secao-4 .texto-gen {
+#secao-4 > .alinhamento > .texto-gen {
   font-size: 1rem;
   color: white;
+}
+
+.form-espera {
+  display: flex;
+  width: 100%;
+  max-width: 26rem;
+  background: white;
+  border-radius: 1.68rem;
+  padding: 0.35rem;
+  gap: 0.35rem;
+}
+
+.input-espera {
+  flex: 1;
+  min-width: 0; /* deixa o input encolher em vez de estourar o form */
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0.86rem 1.2rem;
+  font-size: 0.95rem;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: var(--titulo-principal);
+}
+
+.input-espera::placeholder {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+.form-espera .button {
+  padding: 0.86rem 1.6rem;
+  font-size: 0.95rem;
+  white-space: nowrap;
 }
 
 /* ===== FOOTER ===== */
@@ -470,6 +754,7 @@ header {
   padding: 4rem 6rem 2rem;
   font-family: "Plus Jakarta Sans", sans-serif;
   border-top: 1px solid rgba(255, 0, 140, 0.2);
+  margin-top: 10rem;
 }
 
 .footer-container {
@@ -578,6 +863,15 @@ header {
     display: flex;
   }
 
+  .alinhamento-particao {
+    width: 90%;
+    padding-left: 2.5rem;
+  }
+
+  .alinhamento-particao-2 {
+    padding-right: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
   .lista {
     position: fixed;
     top: 0;
@@ -613,10 +907,6 @@ header {
     transform: translateY(-7px) rotate(-45deg);
   }
 
-  .graficos {
-    padding-top: 2rem;
-  }
-
   .menu-divisor {
     margin-left: 0;
     padding-top: 1.5rem;
@@ -630,24 +920,13 @@ header {
   }
 
   .particao {
-    height: auto;
     min-height: 60vh;
-  }
-
-  .alinhamento-particao-2 {
-    height: auto;
   }
 }
 
 @media (max-width: 1024px) {
-  .alinhamento-particao {
+  .reparticao {
     width: 90%;
-    padding-left: 2.5rem;
-  }
-
-  .alinhamento-particao-2 {
-    padding-right: 2.5rem;
-    padding-bottom: 2.5rem;
   }
 
   .caixas {
@@ -660,8 +939,16 @@ header {
     height: auto;
   }
 
+  .plano {
+    width: 30%;
+  }
+
   #secao-4 > .alinhamento {
     width: 80%;
+  }
+
+  #comentario {
+    width: 70%;
   }
 
   .footer-site {
@@ -687,6 +974,10 @@ header {
 
   .seta {
     padding-bottom: 5rem;
+  }
+
+  .reparticao {
+    width: 75%;
   }
   .particao:nth-child(2) {
     min-width: 100%;
@@ -743,6 +1034,15 @@ header {
     height: auto;
   }
 
+  .caixas:nth-child(2) {
+    transform: none;
+    box-shadow: 0px 8px 20px rgba(255, 0, 140, 0.25);
+  }
+
+  .caixas:nth-child(2):hover {
+    transform: translateY(-8px);
+  }
+
   #secao-3 {
     flex-direction: column;
     height: auto;
@@ -758,6 +1058,28 @@ header {
     width: 100%;
   }
 
+  #secao-precos {
+    padding: 4rem 1.5rem;
+  }
+
+  .alinhamento-precos {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .plano {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .plano-destaque {
+    transform: none;
+  }
+
+  .plano-destaque:hover {
+    transform: translateY(-8px);
+  }
+
   #secao-4 {
     height: auto;
     padding: 4rem 1.5rem;
@@ -767,6 +1089,31 @@ header {
     width: 100%;
     padding: 3rem 1.5rem;
     gap: 1.5rem;
+  }
+
+  .form-espera {
+    flex-direction: column;
+    background: transparent;
+    padding: 0;
+    gap: 0.75rem;
+    max-width: 100%;
+  }
+
+  .input-espera {
+    background: white;
+    border-radius: 1.68rem;
+    padding: 1rem 1.4rem;
+  }
+
+  .form-espera .button {
+    width: 100%;
+  }
+
+  #comentario {
+    width: 100%;
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
   }
 
   .footer-site {
