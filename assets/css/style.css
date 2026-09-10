@@ -7,7 +7,7 @@
 }
 
 :root {
-  --principal: #ffcdfc;
+  --principal: #ffffff;
   --titulo-principal: #000000;
   --texto-apoio: rgba(0, 0, 0, 0.8);
   --texto-gen: #000000;
@@ -15,6 +15,7 @@
   --accent-dark: #d6006f;
   --escuro: #13082e;
   --backcolor: rgb(248, 217, 236);
+  --lime: #d4ff3d; /* toque de cor pontual — nunca vira fundo, só detalhe */
 }
 
 body {
@@ -109,7 +110,7 @@ h2 {
 
 /* ===== SEÇÃO 1 */
 #secao-1 {
-  background-color: var(--backcolor);
+  background-color: var(--principal);
   height: auto;
 }
 
@@ -160,7 +161,6 @@ header {
   transform: translateY(-1px);
 }
 
-/* Botão de Destaque no Header */
 .button-header-special {
   display: inline-block;
   text-decoration: none;
@@ -248,6 +248,42 @@ header {
   padding-top: 2rem;
 }
 
+/* prova social logo abaixo do CTA do hero */
+.prova-hero {
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: -0.75rem;
+}
+
+.avatares-hero {
+  align-items: center;
+}
+
+.avatar-mini {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #f6d3ec;
+  margin-left: -10px;
+  display: block;
+}
+
+.avatar-mini:first-child {
+  margin-left: 0;
+}
+
+.avatar-mini:nth-child(1) {
+  background: linear-gradient(135deg, #ff008c, #ff5cb8);
+}
+
+.avatar-mini:nth-child(2) {
+  background: linear-gradient(135deg, #13082e, #3d2465);
+}
+
+.avatar-mini:nth-child(3) {
+  background: linear-gradient(135deg, #d4ff3d, #8fae1f);
+}
+
 .alinhamento-particao-2 {
   width: 100%;
   height: auto;
@@ -283,7 +319,7 @@ header {
 
 #barra-confianca {
   justify-content: space-around;
-  padding: 5rem 0 5rem 0;
+  padding: 8rem 0;
 }
 
 .item-confianca {
@@ -291,10 +327,26 @@ header {
 }
 
 .atencao {
+  position: relative;
+  display: inline-block;
   font-size: 32pt;
   color: var(--escuro);
   font-family: "Plus Jakarta Sans", sans-serif;
   font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+/* toque de lima embaixo de cada número — detalhe pontual, nunca fundo */
+.atencao::after {
+  content: "";
+  position: absolute;
+  bottom: -0.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--lime);
 }
 
 .sub {
@@ -304,7 +356,8 @@ header {
 
 /* ===== SEÇÃO 2 ===== */
 #secao-2 {
-  background-color: var(--backcolor);
+  background-color: var(--principal);
+  height: auto;
 }
 
 #secao-2 > .alinhamento {
@@ -315,7 +368,7 @@ header {
   align-items: center;
   gap: 1.63rem;
   text-align: center;
-  padding: 2rem 0;
+  padding: 0 0 2rem 0;
 }
 
 .alinhamento-2 {
@@ -363,6 +416,11 @@ header {
 .caixas:nth-child(2) {
   transform: translateY(-1rem);
   box-shadow: 0px 14px 30px rgba(255, 0, 140, 0.35);
+  background: linear-gradient(45deg, rgb(212, 212, 212), var(--backcolor));
+}
+
+.caixas:nth-child(2) .texto-gen:nth-child(1) {
+  color: #000000;
 }
 
 .caixas:nth-child(2):hover {
@@ -376,7 +434,9 @@ header {
   font-family: "Roboto", sans-serif;
   font-size: 0.8rem;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.3);
+  color: var(
+    --lime
+  ); /* era branco translúcido — vira o segundo lugar onde o lima aparece */
 }
 
 .stat-pill {
@@ -432,16 +492,16 @@ header {
 
 /* ===== SEÇÃO 3 ===== */
 #secao-3 {
-  background-color: var(--backcolor);
+  background-color: var(--principal);
   justify-content: center;
   align-items: center;
   height: auto;
   min-height: 100vh;
-  padding: 4rem 0;
+  padding: 8rem 6rem;
 }
 
 .metade-metade {
-  width: 57.5%;
+  width: 50%;
 }
 
 .metade-metade:nth-child(1) {
@@ -459,16 +519,25 @@ header {
   height: auto;
 }
 
+/* Grade 2x2 — mesma família visual dos cards da seção 2 (raio de
+   borda, sombra rosa, borda sutil), em vez das pílulas full-width
+   que destoavam do resto do site */
+.alinhamento-reparticoes {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
 .reparticao {
-  width: 65%;
-  min-height: 3.7rem;
-  align-items: center;
-  padding: 1rem 1.5rem;
-  display: flex;
-  flex-direction: row;
-  gap: 0.75rem;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.5rem;
   background-color: var(--escuro);
-  border-radius: 2rem;
+  border-radius: 1.6rem;
+  box-shadow: 0px 8px 20px rgba(255, 0, 140, 0.25);
+  border: 1px solid rgba(242, 0, 255, 0.3);
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease,
@@ -481,30 +550,17 @@ header {
   border-color: rgba(242, 0, 255, 0.7);
 }
 
-.linha-separacao {
-  height: 3vh;
-  width: 0.2%;
-  background-color: white;
-}
-
 #secao-3 .texto-gen {
   color: white;
 }
 
-.alinhamento-reparticoes {
-  width: 100%;
-  gap: 2rem;
-}
-
 /* ===== SEÇÃO PREÇOS ===== */
 #secao-precos {
-  background-color: var(--backcolor);
+  background-color: var(--principal);
   height: auto;
-  padding: 6rem 0;
+  padding-bottom: 8rem;
 }
 
-/* faltava este espelho da regra que a seção 2 já tem — sem ele o
-   bloco de título ficava colado na borda esquerda */
 #secao-precos > .alinhamento {
   width: 100%;
   justify-content: center;
@@ -515,14 +571,14 @@ header {
 .alinhamento-precos {
   justify-content: center;
   align-items: stretch;
-  gap: 2rem;
+  gap: 3rem;
   margin-top: 3rem;
 }
 
 .plano {
   position: relative;
   width: 22%;
-  background-color: white;
+  background: linear-gradient(45deg, rgb(212, 212, 212), var(--backcolor));
   border-radius: 2rem;
   padding: 2.5rem 2rem;
   text-align: center;
@@ -607,15 +663,11 @@ header {
   width: 50%;
   padding: 3rem;
   border-radius: 2rem;
-  background-color: white;
+  background: linear-gradient(45deg, rgb(212, 212, 212), var(--backcolor));
   align-items: center;
   gap: 2rem;
-  margin: 3rem 0 3rem;
 }
 
-/* .texto-gen (nome/cargo) fica dentro de .alinhamento, então precisa
-   de descendant selector — ">" (filho direto) não alcançava mais
-   depois que o texto foi movido pra dentro do wrapper .alinhamento */
 #comentario .texto-gen {
   color: var(--texto-apoio);
   font-weight: 600;
@@ -643,13 +695,14 @@ header {
 
 /* ===== SEÇÃO 4 ===== */
 #secao-4 {
-  background-color: var(--backcolor);
+  background-color: var(--principal);
   justify-content: center;
   align-items: center;
   position: relative;
   overflow: hidden;
   height: auto;
-  gap: 4rem;
+  gap: 8rem;
+  padding-bottom: 8rem;
 }
 
 #secao-4 > .alinhamento {
@@ -659,7 +712,7 @@ header {
   justify-content: center;
   align-items: center;
   text-align: center;
-  background: linear-gradient(135deg, var(--escuro), #1f0f3d);
+  background: linear-gradient(135deg, #13082e, #1f0f3d);
   border-radius: 2rem;
   padding: 4rem 3rem;
   position: relative;
@@ -726,7 +779,7 @@ header {
 
 .input-espera {
   flex: 1;
-  min-width: 0; /* deixa o input encolher em vez de estourar o form */
+  min-width: 0;
   border: none;
   outline: none;
   background: transparent;
@@ -749,12 +802,11 @@ header {
 /* ===== FOOTER ===== */
 .footer-site {
   width: 100%;
-  background-color: var(--escuro);
+  background-color: #13082e;
   color: white;
   padding: 4rem 6rem 2rem;
   font-family: "Plus Jakarta Sans", sans-serif;
   border-top: 1px solid rgba(255, 0, 140, 0.2);
-  margin-top: 10rem;
 }
 
 .footer-container {
@@ -853,7 +905,9 @@ header {
   color: rgba(255, 255, 255, 0.7);
 }
 
-/* ===== RESPONSIVIDADE ===== */
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
 @media (max-width: 1100px) {
   header {
     padding: 0 2.5rem;
@@ -925,10 +979,6 @@ header {
 }
 
 @media (max-width: 1024px) {
-  .reparticao {
-    width: 90%;
-  }
-
   .caixas {
     width: 30%;
     min-height: 40vh;
@@ -976,9 +1026,6 @@ header {
     padding-bottom: 5rem;
   }
 
-  .reparticao {
-    width: 75%;
-  }
   .particao:nth-child(2) {
     min-width: 100%;
     min-height: 40vh;
@@ -1056,6 +1103,10 @@ header {
 
   #secao-3 > .metade-metade > .alinhamento {
     width: 100%;
+  }
+
+  .alinhamento-reparticoes {
+    grid-template-columns: 1fr;
   }
 
   #secao-precos {
