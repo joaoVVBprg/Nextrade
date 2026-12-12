@@ -1,638 +1,192 @@
 <!doctype html>
 <html lang="pt-br">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NEXTRADE - O jeito mais inteligente de acompanhar o mercado</title>
-    <link rel="stylesheet" href="assets/css/style.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <!-- SEÇÃO 1 -->
-    <div class="full-size container-flex container-column" id="secao-1">
-      <header class="container-flex">
-        <p class="logo">NEXTRADE</p>
-        <input type="checkbox" id="menu-toggle" class="menu-toggle" />
-        <label for="menu-toggle" class="hamburger" aria-label="Abrir menu">
-          <span></span><span></span><span></span>
-        </label>
-        <ul class="lista container-flex">
-          <li><a href="#secao-1" class="button-header-special">Início</a></li>
-          <li><a href="#secao-2" class="button-header">Recursos</a></li>
-          <li><a href="#secao-3" class="button-header">Benefícios</a></li>
-          <li><a href="#secao-precos" class="button-header">Preços</a></li>
-          <li class="menu-divisor">
-            <a href="#" class="button-header">Entrar</a>
-          </li>
-          <li>
-            <a href="#secao-4" class="button-header-special">Começar agora</a>
-          </li>
-        </ul>
-      </header>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEXTRADE | O jeito mais inteligente de acompanhar o mercado</title>
+  <meta name="description" content="Plataforma de acompanhamento de mercado em tempo real. Projeto de demonstração.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-      <div class="container-flex container-row">
-        <div class="particao container-flex">
-          <div class="container-flex container-column alinhamento-particao">
-            <h1>
-              O jeito mais inteligente de
-              <span style="color: #ff008c"> acompanhar </span>
-              o mercado.
-            </h1>
-            <p class="texto-de-apoio">
-              Uma plataforma ultra-rápida, segura e feita para quem domina o
-              digital.
-            </p>
-            <a href="#secao-4" class="button">Começar gratuitamente</a>
-            <div class="prova-hero container-flex">
-              <div class="avatares-hero container-flex">
-                <span class="avatar-mini"></span>
-                <span class="avatar-mini"></span>
-                <span class="avatar-mini"></span>
-              </div>
-              <p class="texto-gen">+12.400 traders já confiam</p>
-            </div>
+  <header class="topo">
+    <div class="wrap topo__barra">
+      <a class="logo" href="#inicio">nextrade</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav class="menu" id="menu" aria-label="Principal">
+        <a href="#recursos">Recursos</a>
+        <a href="#beneficios">Benefícios</a>
+        <a href="#precos">Preços</a>
+        <a class="menu__entrar" href="#">Entrar</a>
+        <a class="btn btn--pequeno" href="#lista">Começar agora</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio">
+      <div class="wrap">
+        <div class="hero__texto">
+          <h1>O jeito mais inteligente de acompanhar o mercado.</h1>
+          <div>
+            <p>Uma plataforma ultrarrápida e segura, feita para quem domina o digital.</p>
+            <a class="btn" href="#lista">Começar gratuitamente</a>
           </div>
         </div>
-        <div class="particao container-flex">
-          <div class="alinhamento-particao-2 container-flex">
-            <svg
-              class="graficos"
-              width="760"
-              viewBox="0 0 760 460"
-              xmlns="http://www.w3.org/2000/svg"
-              role="img"
-              aria-label="Mockup do painel da plataforma NEXTRADE"
-            >
+
+        <div class="terminal">
+          <div class="ativos" role="group" aria-label="Escolha um ativo"></div>
+          <div class="grafico">
+            <div class="grafico__topo">
+              <p class="grafico__valor"><output id="preco"></output> <span id="variacao"></span></p>
+              <div class="periodos" role="group" aria-label="Período">
+                <button type="button" data-periodo="1D" aria-pressed="true">1D</button>
+                <button type="button" data-periodo="1S" aria-pressed="false">1S</button>
+                <button type="button" data-periodo="1M" aria-pressed="false">1M</button>
+              </div>
+            </div>
+            <svg id="chart" viewBox="0 0 800 300" preserveAspectRatio="none" role="img" aria-label="Gráfico de preço do ativo selecionado">
               <defs>
-                <linearGradient id="bgGradHero" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#13082e" />
-                  <stop offset="1" stop-color="#1f0f3d" />
+                <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ff008c" stop-opacity=".35"/>
+                  <stop offset="1" stop-color="#ff008c" stop-opacity="0"/>
                 </linearGradient>
               </defs>
-              <rect width="760" height="460" rx="28" fill="url(#bgGradHero)" />
-              <circle cx="34" cy="30" r="5" fill="rgba(255,255,255,.25)" />
-              <circle cx="52" cy="30" r="5" fill="rgba(255,255,255,.25)" />
-              <circle cx="70" cy="30" r="5" fill="rgba(255,255,255,.25)" />
-              <rect
-                x="28"
-                y="60"
-                width="46"
-                height="46"
-                rx="12"
-                fill="#ff008c"
-              />
-              <rect
-                x="28"
-                y="116"
-                width="46"
-                height="46"
-                rx="12"
-                fill="rgba(255,255,255,.06)"
-              />
-              <rect
-                x="28"
-                y="172"
-                width="46"
-                height="46"
-                rx="12"
-                fill="rgba(255,255,255,.06)"
-              />
-              <rect
-                x="28"
-                y="228"
-                width="46"
-                height="46"
-                rx="12"
-                fill="rgba(255,255,255,.06)"
-              />
-              <rect
-                x="98"
-                y="60"
-                width="190"
-                height="80"
-                rx="14"
-                fill="rgba(255,255,255,.05)"
-              />
-              <text
-                x="118"
-                y="95"
-                fill="rgba(255,255,255,.55)"
-                font-size="12"
-                font-family="Plus Jakarta Sans, sans-serif"
-              >
-                CARTEIRA
-              </text>
-              <text
-                x="118"
-                y="122"
-                fill="#fff"
-                font-size="22"
-                font-weight="700"
-                font-family="Roboto, sans-serif"
-              >
-                R$52.190
-              </text>
-              <rect
-                x="300"
-                y="60"
-                width="190"
-                height="80"
-                rx="14"
-                fill="rgba(255,255,255,.05)"
-              />
-              <text
-                x="320"
-                y="95"
-                fill="rgba(255,255,255,.55)"
-                font-size="12"
-                font-family="Plus Jakarta Sans, sans-serif"
-              >
-                HOJE
-              </text>
-              <text
-                x="320"
-                y="122"
-                fill="#ff5cb8"
-                font-size="22"
-                font-weight="700"
-                font-family="Roboto, sans-serif"
-              >
-                +18.4%
-              </text>
-              <rect
-                x="502"
-                y="60"
-                width="190"
-                height="80"
-                rx="14"
-                fill="rgba(255,255,255,.05)"
-              />
-              <text
-                x="522"
-                y="95"
-                fill="rgba(255,255,255,.55)"
-                font-size="12"
-                font-family="Plus Jakarta Sans, sans-serif"
-              >
-                ATIVOS
-              </text>
-              <text
-                x="522"
-                y="122"
-                fill="#fff"
-                font-size="22"
-                font-weight="700"
-                font-family="Roboto, sans-serif"
-              >
-                12
-              </text>
-              <rect
-                x="98"
-                y="160"
-                width="594"
-                height="250"
-                rx="16"
-                fill="rgba(255,255,255,.04)"
-              />
-              <line
-                x1="98"
-                y1="220"
-                x2="692"
-                y2="220"
-                stroke="rgba(255,255,255,.06)"
-              />
-              <line
-                x1="98"
-                y1="280"
-                x2="692"
-                y2="280"
-                stroke="rgba(255,255,255,.06)"
-              />
-              <line
-                x1="98"
-                y1="340"
-                x2="692"
-                y2="340"
-                stroke="rgba(255,255,255,.06)"
-              />
-              <polyline
-                points="120,360 190,330 260,345 330,290 400,300 470,240 540,255 610,190 670,175"
-                fill="none"
-                stroke="#ff008c"
-                stroke-width="4"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <circle cx="670" cy="175" r="7" fill="#d4ff3d" />
+              <path class="chart__area" fill="url(#area)"/>
+              <path class="chart__linha" pathLength="1"/>
+              <line class="chart__cursor" y1="0" y2="300"/>
             </svg>
+            <p class="nota">Dados ilustrativos. Passe o mouse ou toque no gráfico.</p>
           </div>
         </div>
       </div>
+    </section>
 
-      <ul class="lista container-flex" id="barra-confianca">
-        <li class="item-confianca container-flex container-column">
-          <p class="atencao">12.400+</p>
-          <p class="sub texto-de-apoio">traders ativos</p>
-        </li>
-        <li class="item-confianca container-flex container-column">
-          <p class="atencao">R$480M</p>
-          <p class="sub texto-de-apoio">negociados por mês</p>
-        </li>
-        <li class="item-confianca container-flex container-column">
-          <p class="atencao">99.9%</p>
-          <p class="sub texto-de-apoio">uptime</p>
-        </li>
-        <li class="item-confianca container-flex container-column">
-          <p class="atencao">4.6/5</p>
-          <p class="sub texto-de-apoio">avaliação média</p>
-        </li>
-      </ul>
-    </div>
+    <dl class="wrap numeros">
+      <div><dt>traders ativos</dt><dd>12.400+</dd></div>
+      <div><dt>negociados por mês</dt><dd>R$480M</dd></div>
+      <div><dt>de uptime</dt><dd>99,9%</dd></div>
+      <div><dt>de avaliação média</dt><dd>4,6/5</dd></div>
+    </dl>
 
-    <!-- SEÇÃO 2 -->
-    <div class="full-size container-flex container-column" id="secao-2">
-      <div class="alinhamento container-flex container-column">
-        <div class="alinhamento-h1">
-          <h2>Tudo o que você precisa para operar com confiança</h2>
-        </div>
-        <div class="alinhamento-p">
-          <p class="texto-de-apoio">
-            Tudo o que você precisa para operar com velocidade, segurança e
-            inteligência em uma única plataforma.
-          </p>
-        </div>
+    <section class="secao wrap" id="recursos">
+      <header class="secao__titulo">
+        <h2>Tudo o que você precisa para operar com confiança</h2>
+        <p>Velocidade, segurança e inteligência em uma única plataforma.</p>
+      </header>
+      <div class="recursos">
+        <article>
+          <ul class="demo demo--painel" aria-hidden="true">
+            <li><span>PETR4</span><b class="alta">+1,24%</b></li>
+            <li><span>VALE3</span><b class="baixa">−0,62%</b></li>
+            <li><span>IVVB11</span><b class="alta">+0,38%</b></li>
+          </ul>
+          <h3>Interface inteligente</h3>
+          <p>Painéis customizáveis e visões em tempo real para decidir rápido, sem perder o controle da sua operação.</p>
+        </article>
+        <article>
+          <div class="demo demo--codigo" aria-hidden="true"><span>4</span><span>8</span><span>1</span><span>9</span><span>0</span><span>•</span></div>
+          <h3>Segurança avançada</h3>
+          <p>Criptografia e autenticação em dois fatores protegem seus dados e operações em qualquer dispositivo.</p>
+        </article>
+        <article>
+          <p class="demo demo--latencia" aria-hidden="true">3<small>ms</small></p>
+          <h3>Baixa latência</h3>
+          <p>Ordens executadas em milissegundos, com estabilidade mesmo nos horários de maior volume.</p>
+        </article>
       </div>
-      <div class="container-flex container-row alinhamento-2">
-        <div class="caixas container-flex">
-          <span class="card-num">01</span>
-          <div class="alinhamento container-flex">
-            <img src="assets/svg/icon3.svg" alt="" width="36" />
-            <h3>Interface Inteligente</h3>
-            <div class="alinhamento-p">
-              <p class="texto-gen">
-                Painéis customizáveis e visões em tempo real para tomada de
-                decisão ágil. Você acompanha cada ativo sem perder o controle da
-                sua operação.
-              </p>
-            </div>
-            <span class="stat-pill">40% mais rápido</span>
-            <a href="#" class="texto-gen">Saiba mais</a>
-          </div>
-        </div>
-        <div class="caixas container-flex">
-          <span class="card-num" style="color: var(--escuro)">02</span>
-          <div class="alinhamento container-flex">
-            <img src="assets/svg/icon2.svg" alt="" width="36" />
-            <h3><span style="color: black">Segurança Avançada</span></h3>
-            <div class="alinhamento-p">
-              <p class="texto-gen">
-                Criptografia e autenticação em dois fatores para máxima
-                proteção. Seus dados e suas operações ficam protegidos em
-                qualquer dispositivo, o tempo todo.
-              </p>
-            </div>
-            <span class="stat-pill">2FA sempre ativo</span>
-            <a href="#" class="texto-gen">Saiba mais</a>
-          </div>
-        </div>
-        <div class="caixas container-flex">
-          <span class="card-num">03</span>
-          <div class="alinhamento container-flex">
-            <img src="assets/svg/icon1.svg" alt="" width="36" />
-            <h3>Latência Zero</h3>
-            <div class="alinhamento-p">
-              <p class="texto-gen">
-                Ordens executadas em milissegundos, sem atrasos ou travamentos.
-                Nossa infraestrutura garante estabilidade mesmo nos horários de
-                maior volume.
-              </p>
-            </div>
-            <span class="stat-pill">- 3ms de execução</span>
-            <a href="#" class="texto-gen">Saiba mais</a>
-          </div>
-        </div>
-      </div>
-    </div>
+    </section>
 
-    <!-- SEÇÃO 3 -->
-    <div class="full-size container-flex" id="secao-3">
-      <div class="metade-metade container-flex">
-        <svg
-          class="seta"
-          width="280"
-          viewBox="0 0 220 400"
-          xmlns="http://www.w3.org/2000/svg"
-          role="img"
-          aria-label="Mockup do aplicativo NEXTRADE no celular"
-        >
-          <rect width="220" height="400" rx="28" fill="#1f0f3d" />
-          <rect
-            x="80"
-            y="14"
-            width="60"
-            height="8"
-            rx="4"
-            fill="rgba(255,255,255,.15)"
-          />
-          <rect
-            x="16"
-            y="40"
-            width="188"
-            height="36"
-            rx="10"
-            fill="rgba(255,255,255,.06)"
-          />
-          <text
-            x="30"
-            y="63"
-            fill="#fff"
-            font-size="11"
-            font-family="Plus Jakarta Sans, sans-serif"
-            opacity=".7"
-          >
-            Carteira total
-          </text>
-          <text
-            x="150"
-            y="63"
-            fill="#ff5cb8"
-            font-size="12"
-            font-weight="700"
-            font-family="Roboto, sans-serif"
-          >
-            +18.4%
-          </text>
-          <rect
-            x="16"
-            y="86"
-            width="188"
-            height="120"
-            rx="12"
-            fill="rgba(255,255,255,.04)"
-          />
-          <polyline
-            points="26,180 55,160 84,168 113,130 142,140 171,95 194,105"
-            fill="none"
-            stroke="#ff008c"
-            stroke-width="3"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-          <circle cx="194" cy="105" r="5" fill="#d4ff3d" />
-          <rect
-            x="16"
-            y="220"
-            width="90"
-            height="60"
-            rx="10"
-            fill="rgba(255,255,255,.05)"
-          />
-          <rect
-            x="114"
-            y="220"
-            width="90"
-            height="60"
-            rx="10"
-            fill="rgba(255,255,255,.05)"
-          />
-          <text
-            x="28"
-            y="245"
-            fill="#fff"
-            font-size="9"
-            opacity=".6"
-            font-family="Plus Jakarta Sans, sans-serif"
-          >
-            ATIVOS
-          </text>
-          <text
-            x="28"
-            y="266"
-            fill="#fff"
-            font-size="16"
-            font-weight="700"
-            font-family="Roboto, sans-serif"
-          >
-            12
-          </text>
-          <text
-            x="126"
-            y="245"
-            fill="#fff"
-            font-size="9"
-            opacity=".6"
-            font-family="Plus Jakarta Sans, sans-serif"
-          >
-            ALERTAS
-          </text>
-          <text
-            x="126"
-            y="266"
-            fill="#fff"
-            font-size="16"
-            font-weight="700"
-            font-family="Roboto, sans-serif"
-          >
-            3
-          </text>
-          <rect x="16" y="296" width="188" height="40" rx="20" fill="#ff008c" />
-          <text
-            x="80"
-            y="321"
-            fill="#fff"
-            font-size="12"
-            font-weight="700"
-            font-family="Roboto, sans-serif"
-          >
-            Nova ordem
-          </text>
-        </svg>
+    <section class="secao wrap beneficios" id="beneficios">
+      <div class="celular" role="img" aria-label="Tela do aplicativo NEXTRADE com a carteira e um botão de nova ordem">
+        <p>Carteira total</p>
+        <p class="celular__total">R$ 52.190</p>
+        <p class="alta">+18,4% no mês</p>
+        <svg viewBox="0 0 200 80"><path d="M0 70 30 52 58 58 88 30 118 38 150 12 176 22 200 6"/></svg>
+        <ul><li><span>Ativos</span><b>12</b></li><li><span>Alertas</span><b>3</b></li></ul>
+        <span class="celular__acao">Nova ordem</span>
       </div>
-      <div class="metade-metade container-flex container-column">
+      <div>
         <h2>Tecnologia que impulsiona suas decisões</h2>
-        <div class="alinhamento">
-          <p class="texto-de-apoio">
-            Visualize gráficos, acompanhe ativos e execute operações em uma
-            interface moderna e intuitiva.
-          </p>
-        </div>
-        <div class="alinhamento-reparticoes">
-          <div class="reparticao container-flex container-column">
-            <img src="assets/svg/database.svg" alt="" width="22" />
-            <p class="texto-gen">Dados atualizados em tempo real</p>
-          </div>
-          <div class="reparticao container-flex container-column">
-            <img src="assets/svg/monitor.svg" alt="" width="22" />
-            <p class="texto-gen">Interface limpa e intuitiva</p>
-          </div>
-          <div class="reparticao container-flex container-column">
-            <img src="assets/svg/circle-alert.svg" alt="" width="22" />
-            <p class="texto-gen">Alertas inteligentes</p>
-          </div>
-          <div class="reparticao container-flex container-column">
-            <img src="assets/svg/clock-check.svg" alt="" width="22" />
-            <p class="texto-gen">Performance de baixa latência</p>
-          </div>
-        </div>
-        <a href="#secao-4" class="button">Conheça a plataforma</a>
+        <p class="intro">Visualize gráficos, acompanhe ativos e execute operações em uma interface moderna e intuitiva.</p>
+        <ul class="vantagens">
+          <li><img src="assets/svg/database.svg" alt="" width="22" height="22">Dados atualizados em tempo real</li>
+          <li><img src="assets/svg/monitor.svg" alt="" width="22" height="22">Interface limpa e intuitiva</li>
+          <li><img src="assets/svg/circle-alert.svg" alt="" width="22" height="22">Alertas inteligentes</li>
+          <li><img src="assets/svg/clock-check.svg" alt="" width="22" height="22">Performance de baixa latência</li>
+        </ul>
       </div>
+    </section>
+
+    <section class="secao wrap" id="precos">
+      <header class="secao__titulo">
+        <h2>Um plano para cada tipo de trader</h2>
+        <p>Comece de graça e evolua conforme sua operação cresce.</p>
+      </header>
+      <div class="planos">
+        <article class="plano">
+          <h3>Starter</h3>
+          <p class="preco">Grátis</p>
+          <ul><li>Cotações em tempo real</li><li>1 carteira</li><li>Alertas básicos</li></ul>
+          <a class="btn btn--contorno" href="#lista">Começar</a>
+        </article>
+        <article class="plano plano--pro">
+          <h3>Pro <span>Mais popular</span></h3>
+          <p class="preco">R$49<small>/mês</small></p>
+          <ul><li>Tudo do Starter</li><li>Carteiras ilimitadas</li><li>Latência prioritária</li></ul>
+          <a class="btn" href="#lista">Assinar Pro</a>
+        </article>
+        <article class="plano">
+          <h3>Institucional</h3>
+          <p class="preco">Sob consulta</p>
+          <ul><li>API dedicada</li><li>Suporte 24/7</li><li>SLA garantido</li></ul>
+          <a class="btn btn--contorno" href="mailto:joaovictorbetanzo@gmail.com">Falar com vendas</a>
+        </article>
+      </div>
+    </section>
+
+    <figure class="wrap depoimento">
+      <img src="assets/img/pexels-mayaramombellifotografias-34943067.jpg" alt="" width="640" height="960">
+      <div>
+        <blockquote><p>“Migrei de outra corretora e a diferença de velocidade é absurda. Fechei minha melhor operação do ano na NEXTRADE.”</p></blockquote>
+        <figcaption>Marina Costa, trader independente <span>(personagem fictícia, foto de banco de imagens)</span></figcaption>
+      </div>
+    </figure>
+
+    <section class="wrap chamada" id="lista">
+      <h2>Pronto para transformar sua forma de investir?</h2>
+      <p>Entre na lista e avisamos assim que sua vaga abrir. Sem spam.</p>
+      <form class="espera">
+        <label class="so-leitor" for="email">Seu e-mail</label>
+        <input id="email" name="email" type="email" placeholder="seu@email.com" autocomplete="email" required>
+        <button class="btn" type="submit">Entrar na lista</button>
+      </form>
+      <p class="retorno" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap">
+      <div class="rodape__topo">
+        <div>
+          <a class="logo" href="#inicio">nextrade</a>
+          <p>Acompanhamento e análise de mercado em tempo real.</p>
+        </div>
+        <nav aria-label="Rodapé">
+          <a href="#recursos">Recursos</a>
+          <a href="#beneficios">Benefícios</a>
+          <a href="#precos">Preços</a>
+        </nav>
+        <nav aria-label="Contato">
+          <a href="https://github.com/joaoVVBprg" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/jo%C3%A3o-victor-vieira-28201a3b1" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:joaovictorbetanzo@gmail.com">E-mail</a>
+        </nav>
+      </div>
+      <p class="rodape__base">© 2026. Projetado e desenvolvido por João Victor. Projeto de demonstração: números, preços e depoimento são fictícios.</p>
     </div>
-
-    <!-- SEÇÃO PREÇOS -->
-    <div class="container-flex container-column" id="secao-precos">
-      <div class="alinhamento container-flex container-column">
-        <div class="alinhamento-h1">
-          <h2>Um plano para cada tipo de trader</h2>
-        </div>
-        <div class="alinhamento-p">
-          <p class="texto-de-apoio">
-            Comece de graça e evolua conforme sua operação cresce.
-          </p>
-        </div>
-      </div>
-      <div class="container-flex container-row alinhamento-precos">
-        <div class="plano container-flex container-column">
-          <p class="plano-nome">Starter</p>
-          <p class="plano-preco">Grátis</p>
-          <ul class="plano-lista">
-            <li>Cotações em tempo real</li>
-            <li>1 carteira</li>
-            <li>Alertas básicos</li>
-          </ul>
-          <a href="#" class="button plano-btn">Começar</a>
-        </div>
-        <div class="plano plano-destaque container-flex container-column">
-          <span class="plano-selo">Mais popular</span>
-          <p class="plano-nome">Pro</p>
-          <p class="plano-preco">R$49<span>/mês</span></p>
-          <ul class="plano-lista">
-            <li>Tudo do Starter</li>
-            <li>Carteiras ilimitadas</li>
-            <li>Latência prioritária</li>
-          </ul>
-          <a href="#" class="button plano-btn">Assinar Pro</a>
-        </div>
-        <div class="plano container-flex container-column">
-          <p class="plano-nome">Institucional</p>
-          <p class="plano-preco">Sob consulta</p>
-          <ul class="plano-lista">
-            <li>API dedicada</li>
-            <li>Suporte 24/7</li>
-            <li>SLA garantido</li>
-          </ul>
-          <a href="#" class="button plano-btn">Falar com vendas</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- SEÇÃO 4 -->
-    <div class="full-size container-flex container-column" id="secao-4">
-      <div id="comentario" class="container-flex">
-        <div id="foto-perfil" class="container-flex">
-          <img
-            src="assets/img/pexels-mayaramombellifotografias-34943067.jpg"
-            alt=""
-            class="foto"
-          />
-        </div>
-        <div class="alinhamento container-flex container-column">
-          <p class="texto-de-apoio">
-            "Migrei de outra corretora e a diferença de velocidade é absurda.
-            Fechei minha melhor operação do ano na NEXTRADE."
-          </p>
-          <p class="texto-gen">Marina Costa — trader independente</p>
-        </div>
-      </div>
-
-      <div class="alinhamento container-flex container-column">
-        <h2>Pronto para transformar sua forma de investir?</h2>
-        <div class="alinhamento">
-          <p class="texto-de-apoio">
-            Descubra uma plataforma criada para quem busca velocidade, segurança
-            e inteligência
-          </p>
-        </div>
-        <form class="form-espera" action="#" method="post">
-          <input
-            type="email"
-            name="email"
-            class="input-espera"
-            placeholder="seu@email.com"
-            required
-          />
-          <button type="submit" class="button">Entrar na lista</button>
-        </form>
-        <p class="texto-gen">Sem spam • Avisamos assim que sua vaga abrir</p>
-      </div>
-    </div>
-
-    <!-- FOOTER -->
-    <footer class="footer-site">
-      <div class="footer-container">
-        <div class="footer-col footer-about">
-          <p class="logo">NEXTRADE</p>
-          <p class="footer-descricao">
-            Plataforma de alta performance para acompanhamento e análise de
-            mercado em tempo real.
-          </p>
-          <div class="status-sistema">
-            <span class="status-ponto"></span>
-            <span class="status-texto">Sistemas operacionais</span>
-          </div>
-        </div>
-
-        <div class="footer-col">
-          <p class="footer-titulo">Navegação</p>
-          <ul class="footer-links">
-            <li><a href="#secao-1">Início</a></li>
-            <li><a href="#secao-2">Recursos</a></li>
-            <li><a href="#secao-3">Benefícios</a></li>
-            <li><a href="#secao-precos">Preços</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <p class="footer-titulo">Conecte-se</p>
-          <ul class="footer-links">
-            <li>
-              <a
-                href="https://github.com/joaoVVBprg"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub</a
-              >
-            </li>
-            <li>
-              <a
-                href="https://www.linkedin.com/in/jo%C3%A3o-victor-vieira-28201a3b1"
-                target="_blank"
-                rel="noopener noreferrer"
-                >LinkedIn</a
-              >
-            </li>
-            <li><a href="mailto:joaovictorbetanzo@gmail.com">E-mail</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <p class="footer-titulo">Legal</p>
-          <ul class="footer-links">
-            <li><a href="#">Termos de Uso</a></li>
-            <li><a href="#">Privacidade</a></li>
-            <li><a href="#">Segurança</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>© 2026 João Victor. Todos os direitos reservados.</p>
-        <p class="credito-dev">Projetado & Desenvolvido por João Victor</p>
-      </div>
-    </footer>
-  </body>
+  </footer>
+</body>
 </html>

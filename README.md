@@ -1,16 +1,17 @@
-# 🚀 NEXTRADE - Landing Page
+# NEXTRADE - Landing Page
 
-Uma landing page moderna, responsiva e de alta performance criada para uma plataforma de acompanhamento de mercado financeiro.
+Landing page responsiva de uma plataforma fictícia de acompanhamento de mercado.
 
-## 🛠️ Tecnologias Utilizadas
-* **HTML5** (Semântico e estruturado)
-* **CSS3** (Flexbox, Grid, Variáveis e Animações)
-* **Google Fonts** (Roboto & Plus Jakarta Sans)
+## Tecnologias
+- HTML5 semântico
+- CSS moderno: `@layer`, nesting, custom properties, Grid, `clamp()`
+- JavaScript puro: gráfico interativo em SVG, menu mobile e formulário
+- Fonte Archivo (variável, hospedada no próprio projeto, licença OFL)
 
-## 📌 Destaques do Projeto
-* Design moderno focado em Fintechs/SaaS.
-* Layout totalmente responsivo para dispositivos móveis.
-* Efeitos visuais em CSS como glows, animações flutuantes e transições sutis.
+## Como rodar
+Abra o `index.html` no navegador.
+
+> Projeto de demonstração: números, cotações e depoimento são fictícios.
 
 ---
 Projetado e desenvolvido por **João Victor**.
